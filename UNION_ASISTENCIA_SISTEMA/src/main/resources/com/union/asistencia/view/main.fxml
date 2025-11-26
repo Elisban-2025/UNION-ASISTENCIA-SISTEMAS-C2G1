@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.union.asistencia.controller.MainController"
+            stylesheets="@../css/styles.css">
+
+    <!-- TOP: Header con información del usuario -->
+    <top>
+        <VBox style="-fx-background-color: #2c3e50; -fx-padding: 10;">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="UNION ASISTENCIA" style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblUsuario" text="Usuario: -" style="-fx-text-fill: white;"/>
+                <Label fx:id="lblRol" text="Rol: -" style="-fx-text-fill: white;"/>
+                <Button text="Cerrar Sesión" onAction="#cerrarSesion" style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- LEFT: Menú de navegación -->
+    <left>
+        <VBox spacing="10" style="-fx-background-color: #34495e; -fx-padding: 15; -fx-pref-width: 200;">
+            <Label text="MÓDULOS" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+
+            <!-- Botones de navegación -->
+            <Button text="👥 Estudiantes" onAction="#cargarEstudiantes" style="-fx-pref-width: 170; -fx-background-color: #2980b9; -fx-text-fill: white;" />
+            <Button text="👨‍🏫 Docentes" onAction="#cargarDocentes" style="-fx-pref-width: 170; -fx-background-color: #2980b9; -fx-text-fill: white;" />
+            <Button text="📚 Asignaturas" onAction="#cargarAsignaturas" style="-fx-pref-width: 170; -fx-background-color: #2980b9; -fx-text-fill: white;" />
+            <Button text="✅ Asistencias" onAction="#cargarAsistencias" style="-fx-pref-width: 170; -fx-background-color: #2980b9; -fx-text-fill: white;" />
+            <Button text="🕒 Horarios" onAction="#cargarHorarios" style="-fx-pref-width: 170; -fx-background-color: #2980b9; -fx-text-fill: white;" />
+            <Button text="🏫 Aulas" onAction="#cargarAulas" style="-fx-pref-width: 170; -fx-background-color: #2980b9; -fx-text-fill: white;" />
+            <Button text="📈 Reportes" onAction="#cargarReportes" style="-fx-pref-width: 170; -fx-background-color: #2980b9; -fx-text-fill: white;" />
+            <Button text="👤 Usuarios" onAction="#cargarUsuarios" style="-fx-pref-width: 170; -fx-background-color: #2980b9; -fx-text-fill: white;" />
+            <Button text="🎉 Eventos" onAction="#cargarEventos" style="-fx-pref-width: 170; -fx-background-color: #2980b9; -fx-text-fill: white;" />
+
+            <Separator style="-fx-background-color: #7f8c8d;"/>
+
+            <!-- Configuración -->
+            <Button text="⚙️ Configuración" onAction="#cargarConfiguracion" style="-fx-pref-width: 170; -fx-background-color: #95a5a6; -fx-text-fill: white;" />
+            <Button text="ℹ️ Acerca de" onAction="#abrirAcercaDe" style="-fx-pref-width: 170; -fx-background-color: #95a5a6; -fx-text-fill: white;" />
+        </VBox>
+    </left>
+
+    <!-- CENTER: Área de contenido dinámico -->
+    <center>
+        <VBox fx:id="contentPane" alignment="CENTER" spacing="20" style="-fx-padding: 20;">
+            <!-- Aquí se cargarán dinámicamente las otras vistas -->
+            <Label text="¡Bienvenido al Sistema de Gestión de Asistencia! 🎉"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+            <Label text="Seleccione un módulo del menú lateral para comenzar"
+                   style="-fx-font-size: 16px; -fx-text-fill: #7f8c8d;"/>
+        </VBox>
+    </center>
+
+</BorderPane>
